@@ -1,6 +1,18 @@
-{# Grey-brown box standing in for a graphic that doesn't exist yet. #}
-{% component ui.placeholder(label="grafika", class="h-48 w-full", round=false) %}
-  <div class="{{ class }} flex items-center justify-center bg-primary-700 text-primary-200 text-sm text-center p-2 {% if round %}rounded-full{% else %}rounded-md{% endif %}" role="img" aria-label="{{ label }}">
-    {{ label }}
-  </div>
-{% endcomponent ui.placeholder %}
+{# Peach tile. With an empty url (no file yet) it renders as plain, non-clickable text. #}
+{% component ui.tile(title, url="", class="", download=false) %}
+  {% if url %}
+    <a class="tile {{ class }}" href="{{ get_url(path=url) }}" {% if download %}download{% endif %}>{{ title }}</a>
+  {% else %}
+    <span class="tile {{ class }}">{{ title }}</span>
+  {% endif %}
+{% endcomponent ui.tile %}
+
+{# White news card with a link button in the bottom right corner. #}
+{% component ui.news_card(post) %}
+  <article class="bg-white p-5 sm:p-6 min-h-48 flex flex-col">
+    <h3>{{ post.title }}</h3>
+    {% if post.date %}<time class="text-sm" datetime="{{ post.date | date(format='%Y-%m-%d') }}">{{ post.date | date(format='%d.%m.%Y') }}</time>{% endif %}
+    {% if post.description %}<p class="mt-2 mb-4">{{ post.description }}</p>{% endif %}
+    <a class="btn mt-auto self-end" href="{{ post.permalink }}" aria-label="Czytaj więcej: {{ post.title }}">czytaj więcej</a>
+  </article>
+{% endcomponent ui.news_card %}

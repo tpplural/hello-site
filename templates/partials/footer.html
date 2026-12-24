@@ -1,0 +1,38 @@
+{# Override of the theme's footer: newsletter, social media, e-mail, documents.
+   Links come from [extra] in zola.toml; entries with an empty url are shown as plain text. #}
+<footer class="bg-white py-10">
+  <div class="wrap grid gap-10 sm:grid-cols-3">
+    {% if config.extra.newsletter_url %}
+      <a class="nav-link text-lg" href="{{ config.extra.newsletter_url }}">
+        zapisz się do newslettera
+        <img class="w-56 mt-3" src="{{ get_url(path='/img/newsletter.svg') }}" alt="" width="880" height="528">
+      </a>
+    {% endif %}
+    <ul class="space-y-4">
+      {% for s in config.extra.socials | default(value=[]) %}
+        <li>
+          {% if s.url %}<a class="nav-link flex items-center gap-3" href="{{ s.url }}">{% else %}<span class="flex items-center gap-3">{% endif %}
+            <img class="h-8 w-8" src="{{ get_url(path=s.icon) }}" alt="" width="32" height="32">
+            {{ s.title }}
+          {% if s.url %}</a>{% else %}</span>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="flex flex-col justify-between gap-10">
+      {% if config.extra.email %}
+        <a class="nav-link flex items-center gap-3 break-all" href="mailto:{{ config.extra.email }}">
+          <img class="h-12 w-12" src="{{ get_url(path='/img/mail.svg') }}" alt="" width="48" height="48">
+          {{ config.extra.email }}
+        </a>
+      {% endif %}
+      <ul class="flex flex-wrap gap-x-6 gap-y-2 sm:justify-end">
+        {% for entry in config.extra.footer_pages | default(value=[]) %}
+          <li><a class="nav-link" href="{{ get_url(path=entry.url) }}">{{ entry.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  {% if config.extra.copyright %}
+    <p class="wrap mt-8 text-sm">{{ config.extra.copyright | replace(from="{year}", to=now() | date(format="%Y")) }}</p>
+  {% endif %}
+</footer>

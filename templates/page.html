@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{# Override of the theme's page.html (news posts, statut, polityki): same content on a cream stripe. #}
+{% block head_extra %}
+  {% include "partials/highlight-css.html" %}
+{% endblock head_extra %}
+
+{% block content %}
+<div class="bands">
+  <div class="band min-h-[60vh]">
+    <div class="wrap">
+      <article
+        class="prose"
+        data-clipboard-copy="{{ res.clipboard_copy }}"
+        data-clipboard-copied="{{ res.clipboard_copied }}"
+        data-clipboard-error="{{ res.clipboard_error }}"
+      >
+        <h1>{{ page.title | default(value=res.empty_page_title) }}</h1>
+        {% if page.date %}<time class="text-sm" datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format='%d.%m.%Y') }}</time>{% endif %}
+        {{<toc.render_block config={config} page={page} res={res} />}}
+        <div>
+          {{ page.content | safe }}
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+{% endblock content %}

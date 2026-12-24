@@ -1,24 +1,21 @@
 {% extends "base.html" %}
 
-{# Menu item 1 (left Figma frame): intro line + stacked list of post cards. #}
+{# All news, in the same blue panel as on the home page. #}
 {% block content %}
-<div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 space-y-6">
-  <div class="text-center text-neutral-300">
-    <h1 class="text-2xl font-bold text-neutral-100">{{ section.title }}</h1>
-    {% if section.description %}<p class="mt-2">{{ section.description }}</p>{% endif %}
+<div class="wrap py-8">
+  <div class="relative z-1 -ml-1 sm:-ml-3 -mb-4">
+    <h1 class="text-lg"><span class="tab">aktualności</span></h1>
   </div>
-
-  {% for p in paginator.pages %}
-    <a href="{{ p.permalink }}" class="card grid gap-6 md:grid-cols-3 items-center hover:border-primary-700">
-      {{<ui.placeholder label="zdjęcie" class="h-32 w-full" />}}
-      <div class="md:col-span-2">
-        {% if p.date %}<time class="text-sm text-neutral-400" datetime="{{ p.date | date(format='%Y-%m-%d') }}">{{ p.date | date(format='%d.%m.%Y') }}</time>{% endif %}
-        <h2 class="text-xl font-semibold text-neutral-100">{{ p.title }}</h2>
-        <p class="mt-2 text-neutral-400">{{ p.description }}</p>
-      </div>
-    </a>
-  {% endfor %}
-
-  {% include "partials/navigation.html" %}
+  <div class="bg-blue p-4 pt-10 sm:p-5 sm:pt-10 space-y-4">
+    {% for post in paginator.pages %}
+      {{<ui.news_card post={post} />}}
+    {% endfor %}
+    {% if paginator.previous or paginator.next %}
+      <nav class="flex justify-between" aria-label="Strony aktualności">
+        <span>{% if paginator.previous %}<a class="btn" href="{{ paginator.previous }}">{{ res.previous_posts }}</a>{% endif %}</span>
+        <span>{% if paginator.next %}<a class="btn" href="{{ paginator.next }}">{{ res.next_posts }}</a>{% endif %}</span>
+      </nav>
+    {% endif %}
+  </div>
 </div>
 {% endblock content %}

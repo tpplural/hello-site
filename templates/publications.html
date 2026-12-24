@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{# Files to download, listed in the [extra] of content/publikacje/_index.md. #}
+{% block content %}
+<div class="bands">
+  <section class="band min-h-[60vh]">
+    <div class="wrap grid gap-8 sm:grid-cols-[10rem_1fr] items-start">
+      <img class="w-28 sm:w-40 mx-auto" src="{{ get_url(path='/img/publikacje-czytelnik.svg') }}" alt="" width="464" height="944">
+      <div>
+        <h1 class="text-3xl">{{ section.title }}</h1>
+        <div class="prose mt-4">{{ section.content | safe }}</div>
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {% for f in section.extra.files %}
+            {{<ui.tile title={f.title} url={f.url} class="min-h-24" download={true} />}}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock content %}

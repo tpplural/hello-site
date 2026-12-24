@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{# Project list: one clickable stripe per page in content/projekty/. #}
+{% block content %}
+<h1 class="sr-only">{{ section.title }}</h1>
+<div class="bands">
+  {% for p in section.pages %}
+    <a class="band nav-link" href="{{ p.permalink }}">
+      <div class="wrap">
+        <h2>{{ p.title }}</h2>
+        {% if p.description %}<p class="mt-2 text-base font-semibold">{{ p.description }}</p>{% endif %}
+      </div>
+    </a>
+  {% endfor %}
+</div>
+{% endblock content %}

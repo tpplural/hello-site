@@ -28,18 +28,27 @@ title = "Stowarzyszenie Grzybnia"
 path_language_resources = "i18n/"
 
 favicon_svg = "/img/logo.svg"
-logo_svg = "/img/logo.svg"
 copyright = "© {year} Stowarzyszenie Grzybnia"
 
-# Main navigation. `icon` is optional (rendered above the label by our header override).
-# NOTE: labels are guesses - the Figma board text was not readable.
+# Main navigation
 menu_pages = [
-    { title = "Aktualności", url = "/aktualnosci/", icon = "/img/nav-1.svg" },
-    { title = "O nas",       url = "/o-nas/",       icon = "/img/nav-2.svg" },
-    { title = "Projekty",    url = "/projekty/",    icon = "/img/nav-3.svg" },
-    { title = "Kontakt",     url = "/kontakt/" },
+    { title = "O nas",      url = "/o-nas/" },
+    { title = "Projekty",   url = "/projekty/" },
+    { title = "Publikacje", url = "/publikacje/" },
 ]
 
+# Footer
+email = "kontakt@example.com"
+# TODO: replace with the real newsletter sign-up form
+newsletter_url = "mailto:kontakt@example.com?subject=Newsletter"
+# TODO: fill in the profile addresses (an empty url renders as plain text)
+socials = [
+    { title = "Instagram", icon = "/img/instagram.svg", url = "" },
+    { title = "Facebook",  icon = "/img/facebook.svg",  url = "" },
+    { title = "LinkedIn",  icon = "/img/linkedin.svg",  url = "" },
+]
 footer_pages = [
-    { title = "Kontakt", url = "/kontakt/" },
+    { title = "kontakt",  url = "/kontakt/" },
+    { title = "statut",   url = "/statut/" },
+    { title = "polityki", url = "/polityki/" },
 ]

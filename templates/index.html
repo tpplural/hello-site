@@ -1,59 +1,61 @@
 {% extends "base.html" %}
 
-{# Home page ("STRONA GŁÓWNA" frame). Texts live in content/_index.md. #}
+{# Home page. The "O nas" text is the markdown body of content/_index.md;
+   news, projects and publications come from their own sections. #}
 {% block content %}
-{% set x = section.extra %}
-<div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 space-y-6">
+{% set news = get_section(path="aktualnosci/_index.md") %}
+{% set projects = get_section(path="projekty/_index.md") %}
+{% set publications = get_section(path="publikacje/_index.md") %}
+<h1 class="sr-only">{{ section.title }}</h1>
+<div class="bands">
 
-  {# Hero: text + illustration #}
-  <section class="card grid gap-6 md:grid-cols-2 items-center">
-    <div class="space-y-3">
-      <h1 class="text-3xl font-bold text-neutral-100">{{ section.title }}</h1>
-      <p class="text-lg text-neutral-300">{{ x.hero_subtitle }}</p>
-      <p class="text-neutral-400">{{ x.hero_text }}</p>
+  <section class="band">
+    <div class="wrap flex flex-col-reverse sm:flex-row gap-8 items-center">
+      <div class="flex-1 w-full self-stretch flex flex-col">
+        <h2 class="text-2xl uppercase">O nas</h2>
+        <div class="prose mt-4 mb-6">{{ section.content | safe }}</div>
+        <a class="btn mt-auto self-end" href="{{ get_url(path='/o-nas/') }}" aria-label="Czytaj więcej o nas">czytaj więcej</a>
+      </div>
+      <img class="w-48 sm:w-56 shrink-0" src="{{ get_url(path='/img/logo-okragle.svg') }}" alt="" width="824" height="824">
     </div>
-    {{<ui.placeholder label="ilustracja: grzyby" class="h-56 w-full" />}}
   </section>
 
-  {# Intro text (markdown body of _index.md) #}
-  <section class="card prose">
-    {{ section.content | safe }}
-  </section>
-
-  {# Partners / logos #}
-  <section class="card">
-    <h2 class="text-xl font-bold text-neutral-100 mb-4">{{ x.partners_title }}</h2>
-    <div class="flex flex-wrap gap-6 items-center">
-      {% for p in x.partners %}
-        {{<ui.placeholder label={p} class="h-24 w-24" round={true} />}}
+  <section class="wrap w-full">
+    <div class="relative z-1 -ml-1 sm:-ml-3 -mb-4">
+      <h2 class="text-lg"><a class="tab" href="{{ get_url(path='/aktualnosci/') }}">aktualności</a></h2>
+    </div>
+    <div class="bg-blue p-4 pt-10 sm:p-5 sm:pt-10 space-y-4">
+      {% for post in news.pages %}
+        {% if loop.index <= 2 %}{{<ui.news_card post={post} />}}{% endif %}
       {% endfor %}
     </div>
   </section>
 
-  {# "Poznaj nas" CTA #}
-  <section class="card grid gap-6 md:grid-cols-2 items-center">
-    <div class="flex justify-center">
-      <a class="btn" href="{{ get_url(path='/o-nas/') }}">Poznaj nas</a>
-    </div>
-    {{<ui.placeholder label="tu może być jakieś wspólne zdjęcie z jakiegoś spotkania" class="h-40 w-full" />}}
-  </section>
-
-  {# "Zostań na dłużej": counters + join button #}
-  <section class="card grid gap-6 md:grid-cols-2 items-center">
-    <div class="flex flex-col items-center gap-2">
-      {{<ui.placeholder label="ilustracja: dwa grzybki" class="h-32 w-40" />}}
-      <span class="font-bold text-neutral-200">Zostań na dłużej</span>
-    </div>
-    <div class="space-y-4">
-      <div class="grid grid-cols-3 gap-4 text-center">
-        {% for c in x.counters %}
-          <div>
-            <div class="text-4xl font-bold text-primary-300">{{ c.value }}</div>
-            <div class="text-sm text-neutral-400">{{ c.label }}</div>
-          </div>
+  <section class="band">
+    <div class="wrap grid gap-8 sm:grid-cols-[12rem_1fr] items-center">
+      <div class="text-center">
+        <h2><a class="nav-link text-lg" href="{{ get_url(path='/projekty/') }}">Projekty</a></h2>
+        <img class="w-36 mx-auto mt-3" src="{{ get_url(path='/img/projekty.svg') }}" alt="" width="632" height="608">
+      </div>
+      <div class="grid gap-5 sm:gap-8 grid-cols-2">
+        {% for p in projects.pages %}
+          {% if loop.index <= 2 %}{{<ui.tile title={p.title} url={p.path} class="min-h-40" />}}{% endif %}
         {% endfor %}
       </div>
-      <a class="btn w-full" href="{{ get_url(path='/kontakt/') }}#dolacz">Dołącz do nas</a>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap grid gap-8 sm:grid-cols-[12rem_1fr] items-center">
+      <div class="text-center">
+        <h2><a class="nav-link text-lg" href="{{ get_url(path='/publikacje/') }}">Publikacje</a></h2>
+        <img class="w-32 mx-auto mt-3" src="{{ get_url(path='/img/publikacje.svg') }}" alt="" width="544" height="608">
+      </div>
+      <div class="grid gap-5 sm:gap-8 sm:grid-cols-3">
+        {% for f in publications.extra.files %}
+          {% if loop.index <= 3 %}{{<ui.tile title={f.title} url={f.url} class="min-h-24" download={true} />}}{% endif %}
+        {% endfor %}
+      </div>
     </div>
   </section>
 

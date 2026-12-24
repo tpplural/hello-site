@@ -1,48 +1,131 @@
-/* Site stylesheet: the zolarwind theme CSS plus our own palette overrides.
+/* Site stylesheet: the zolarwind theme CSS plus the Grzybnia brand.
    Build with `npm run css:build` (outputs static/css/generated.css, which overrides the theme's copy). */
 @import "../themes/zolarwind/css/main.css";
 
-/* Warm "mushroom" palette replacing the theme's blue primary.
-   In zolarwind, low numbers are dark in light mode and the scale is reversed in dark mode. */
+@font-face {
+    font-family: "Sen";
+    font-weight: 600;
+    font-display: swap;
+    src: url("/fonts/sen-latin-ext-600-normal.woff2") format("woff2");
+    unicode-range: U+0100-02FF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+    font-family: "Sen";
+    font-weight: 600;
+    font-display: swap;
+    src: url("/fonts/sen-latin-600-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+    font-family: "Sen";
+    font-weight: 700;
+    font-display: swap;
+    src: url("/fonts/sen-latin-ext-700-normal.woff2") format("woff2");
+    unicode-range: U+0100-02FF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+    font-family: "Sen";
+    font-weight: 700;
+    font-display: swap;
+    src: url("/fonts/sen-latin-700-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
 @theme {
-    --color-primary-50:  oklch(0.290 0.060 45);
-    --color-primary-100: oklch(0.370 0.080 45);
-    --color-primary-200: oklch(0.440 0.100 45);
-    --color-primary-300: oklch(0.520 0.130 45);
-    --color-primary-400: oklch(0.800 0.090 45);
-    --color-primary-500: oklch(0.720 0.130 45);
-    --color-primary-600: oklch(0.780 0.110 45);
-    --color-primary-700: oklch(0.850 0.070 45);
-    --color-primary-800: oklch(0.910 0.040 45);
-    --color-primary-900: oklch(0.955 0.020 45);
-    --color-primary-950: oklch(0.980 0.010 45);
+    --font-sans: "Sen", ui-sans-serif, system-ui, sans-serif;
+
+    /* Brandbook colours */
+    --color-orange: #ff6c2f; /* accents, hover */
+    --color-brown:  #7c4b36; /* background, text */
+    --color-cream:  #fef7f3; /* tiles */
+    --color-blue:   #62a8e5; /* news */
+    --color-peach:  #ffe0c2; /* buttons, small tiles */
+    --color-white:  #ffffff;
+
+    /* Tiles have sharp corners */
+    --radius-sm: 0;
+    --radius-md: 0;
+    --radius-lg: 0;
+    --radius-2xl: 0;
+}
+
+/* The theme's own scales, mapped to the brand. The design has a single colour scheme,
+   so the values are the same when the theme switches to dark (it follows the OS setting). */
+@layer base {
+    :root, [data-theme="dark"] {
+        --color-neutral-50:  var(--color-brown);
+        --color-neutral-100: var(--color-brown);
+        --color-neutral-200: var(--color-brown);
+        --color-neutral-300: var(--color-brown);
+        --color-neutral-400: var(--color-brown);
+        --color-neutral-500: var(--color-brown);
+        --color-neutral-600: #a98573;
+        --color-neutral-700: var(--color-peach);
+        --color-neutral-800: var(--color-peach);
+        --color-neutral-900: var(--color-cream);
+        --color-neutral-950: var(--color-cream);
+        --color-primary-50:  var(--color-brown);
+        --color-primary-100: var(--color-brown);
+        --color-primary-200: var(--color-orange);
+        --color-primary-300: var(--color-brown);
+        --color-primary-400: var(--color-orange);
+        --color-primary-500: var(--color-orange);
+        --color-primary-600: var(--color-orange);
+        --color-primary-700: var(--color-peach);
+        --color-primary-800: var(--color-peach);
+        --color-primary-900: var(--color-peach);
+        --color-primary-950: var(--color-cream);
+    }
 }
 
 @layer utilities {
-    /* Content block, one per section in the Figma frames */
-    .card {
-        @apply rounded-md bg-neutral-950 border-1 border-neutral-800 shadow-sm shadow-neutral-800 p-6;
+    body {
+        @apply bg-brown text-brown font-semibold;
     }
-    .card.prose > :first-child, .card .prose > :first-child {
-        @apply mt-0;
+    .wrap {
+        @apply max-w-6xl mx-auto px-5 sm:px-8;
+    }
+    /* Full-width stripes with the brown page background showing between them */
+    .bands {
+        @apply flex flex-col gap-5 sm:gap-8 py-5 sm:py-8;
+    }
+    .band {
+        @apply bg-cream py-8 sm:py-10;
+    }
+    a.btn, a.tile, a.tab, a.nav-link {
+        @apply text-brown transition-colors;
+    }
+    a.btn:hover, a.tile:hover, a.tab:hover, a.nav-link:hover, a.nav-link[aria-current="page"] {
+        @apply text-orange;
+    }
+    a:focus-visible, button:focus-visible {
+        outline: 3px solid var(--color-orange);
+        outline-offset: 3px;
     }
     .btn {
-        @apply inline-block rounded-md px-6 py-3 font-medium text-center bg-primary-900 text-primary-200 border-1 border-primary-700 hover:bg-primary-800 hover:text-primary-100;
+        @apply inline-block bg-peach px-6 py-2 text-center;
+    }
+    .tile {
+        @apply flex items-center justify-center bg-peach p-4 text-center;
+    }
+    .tab {
+        @apply inline-block bg-peach border-2 border-brown px-6 py-2;
+    }
+    .nav-link {
+        @apply font-bold;
+    }
+    .prose a {
+        @apply underline underline-offset-4;
+    }
+    .prose > :first-child {
+        @apply mt-0;
     }
 }
 
-@layer base {
-    [data-theme="dark"] {
-        --color-primary-50:  oklch(0.980 0.010 45);
-        --color-primary-100: oklch(0.955 0.020 45);
-        --color-primary-200: oklch(0.910 0.040 45);
-        --color-primary-300: oklch(0.850 0.070 45);
-        --color-primary-400: oklch(0.500 0.090 45);
-        --color-primary-500: oklch(0.720 0.130 45);
-        --color-primary-600: oklch(0.520 0.130 45);
-        --color-primary-700: oklch(0.440 0.100 45);
-        --color-primary-800: oklch(0.370 0.080 45);
-        --color-primary-900: oklch(0.320 0.070 45);
-        --color-primary-950: oklch(0.290 0.060 45);
-    }
+/* The theme paints the page canvas with its neutral colour */
+:root {
+    background-color: var(--color-brown);
+}
+html {
+    scroll-padding-top: 6rem;
 }
